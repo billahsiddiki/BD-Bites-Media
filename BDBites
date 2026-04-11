@@ -1,1 +1,457 @@
-
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1200">
+<title>Group 07 — Light of Hope — W450 Business Strategy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --nv: #1B2A4A;
+  --nv2: #2C3E6B;
+  --am: #CB6A2C;
+  --am-bg: #FFF6EF;
+  --tx: #374151;
+  --tx2: #6B7280;
+  --bd: #E5E7EB;
+  --bg: #F3F4F6;
+  --wh: #FFFFFF;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ 
+body{
+  font-family:'Libre Franklin',system-ui,-apple-system,sans-serif;
+  font-feature-settings:'kern','liga';
+  background:#6B7280;
+  display:flex;flex-direction:column;align-items:center;
+  min-height:100vh;padding:20px;
+}
+ 
+/* ═══ PAGE CONTAINER ═══ */
+.page{
+  width:1122px;height:793px;
+  background:var(--wh);
+  box-shadow:0 8px 40px rgba(0,0,0,.22);
+  position:relative;overflow:hidden;
+}
+ 
+/* ═══ TOP ACCENT BAR ═══ */
+.accent{height:3px;background:linear-gradient(90deg,var(--am) 0%,var(--am) 40%,var(--nv) 100%)}
+ 
+/* ═══ HEADER ═══ */
+.hdr{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:9px 26px;height:52px;
+  border-bottom:2px solid var(--nv);
+}
+.hdr-l{display:flex;align-items:center;gap:10px}
+.hdr-l img{height:30px;width:auto}
+.logo-fb{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:30px;height:30px;background:var(--am);border-radius:50%;
+  color:#fff;font-weight:700;font-size:9px;letter-spacing:-.3px;
+}
+.hdr-l .nm{font-size:14px;font-weight:700;color:var(--nv);letter-spacing:.4px;line-height:1}
+.hdr-l .mt{font-size:8px;color:var(--tx2);margin-top:2px;letter-spacing:.1px}
+ 
+.hdr-c{text-align:center}
+.badge{
+  display:inline-block;background:var(--nv);color:var(--wh);
+  font-size:7px;font-weight:700;padding:2.5px 10px;
+  letter-spacing:1.3px;text-transform:uppercase;border-radius:1px;
+}
+.hdr-c .sub{font-size:8px;color:var(--tx2);margin-top:2px}
+ 
+.hdr-r{display:flex;align-items:center;gap:9px;text-align:right}
+.hdr-r .gp{font-size:12px;font-weight:700;color:var(--nv);line-height:1}
+.hdr-r .fc{font-size:7.5px;color:var(--tx2);margin-top:1px}
+.iba-logo{height:28px;width:auto}
+.iba-fb{
+  display:inline-flex;align-items:center;justify-content:center;
+  height:28px;padding:0 6px;border:1.5px solid var(--nv);border-radius:2px;
+  font-size:8px;font-weight:700;color:var(--nv);letter-spacing:.8px;
+}
+ 
+/* ═══ CONTENT GRID ═══ */
+.content{
+  height:calc(793px - 3px - 52px - 28px); /* accent+header+footer */
+  display:flex;flex-direction:column;
+}
+.row{display:flex;flex:1;min-height:0}
+.row:first-child{border-bottom:1px solid var(--bd)}
+ 
+/* ═══ CELLS ═══ */
+.cell{padding:11px 15px;overflow:hidden}
+.cell+.cell{border-left:1px solid var(--bd)}
+.c-org{width:256px;flex-shrink:0}
+.c-rat{flex:1}
+.c-acc{flex:1}
+.c-prb{width:256px;flex-shrink:0}
+.c-tl{flex:1}
+ 
+/* ═══ SECTION LABELS ═══ */
+.lbl{
+  font-size:6.5px;font-weight:700;color:var(--am);
+  letter-spacing:1.8px;text-transform:uppercase;
+  margin-bottom:6px;display:flex;align-items:center;gap:5px;
+}
+.lbl::after{content:'';flex:1;height:1px;background:var(--bd)}
+ 
+/* ═══ TYPOGRAPHY ═══ */
+.cell h3{font-size:9px;font-weight:600;color:var(--nv);margin-bottom:2px;line-height:1.35}
+.cell p,.cell li{font-size:8.5px;color:var(--tx);line-height:1.5}
+.cell p+p{margin-top:3px}
+.sm{font-size:7px;color:var(--tx2)}
+.hi{color:var(--am);font-weight:600}
+ 
+/* ═══ ORG STATS ═══ */
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:2px 8px;margin:5px 0}
+.st{font-size:7.5px;color:var(--tx);line-height:1.35}
+.st b{color:var(--nv);font-weight:600;display:block;font-size:6.5px;letter-spacing:.3px;text-transform:uppercase}
+.st .n{
+  font-size:13px;font-weight:700;color:var(--nv);line-height:1.1;
+  font-variant-numeric:tabular-nums;letter-spacing:-.3px;
+}
+ 
+/* ═══ BRAND CHIPS ═══ */
+.chips{display:flex;flex-wrap:wrap;gap:2.5px;margin-top:5px}
+.chip{
+  font-size:6.5px;font-weight:500;color:var(--nv);
+  background:var(--bg);border:1px solid var(--bd);
+  padding:1.5px 5px;border-radius:2px;
+  display:flex;align-items:center;gap:2.5px;
+}
+.dot{width:4px;height:4px;border-radius:50%;background:var(--am);flex-shrink:0}
+ 
+/* ═══ CALLOUT BOX ═══ */
+.callout{
+  margin-top:6px;padding:5px 7px;
+  background:var(--am-bg);border-left:2.5px solid var(--am);border-radius:0 2px 2px 0;
+}
+.callout p{font-size:7.5px;color:var(--nv);font-weight:500;line-height:1.45}
+ 
+/* ═══ GANTT CHART ═══ */
+.gantt{margin-top:3px}
+.g-hd{display:flex;margin-left:100px;margin-right:60px;margin-bottom:2px}
+.g-hd span{
+  flex:1;font-size:6.5px;font-weight:700;color:var(--nv);
+  letter-spacing:.5px;padding-left:2px;
+  border-left:1px solid var(--bd);
+}
+.g-hd span:first-child{border-left:none}
+.g-r{display:flex;align-items:center;height:16px;margin-bottom:1.5px}
+.g-l{
+  width:100px;font-size:7px;font-weight:500;color:var(--tx);
+  flex-shrink:0;padding-right:6px;text-align:right;
+}
+.g-t{
+  flex:1;height:100%;position:relative;
+  background:repeating-linear-gradient(
+    to right,
+    var(--bg) 0%,var(--bg) 24.85%,
+    var(--bd) 24.85%,var(--bd) 25.15%,
+    var(--bg) 25.15%,var(--bg) 49.85%,
+    var(--bd) 49.85%,var(--bd) 50.15%,
+    var(--bg) 50.15%,var(--bg) 74.85%,
+    var(--bd) 74.85%,var(--bd) 75.15%,
+    var(--bg) 75.15%,var(--bg) 100%
+  );
+  border-radius:2px;
+}
+.g-b{
+  position:absolute;top:3px;bottom:3px;
+  background:var(--am);border-radius:1.5px;opacity:.75;
+}
+.g-b.meet{background:var(--nv);opacity:.85}
+.g-b.write{background:#5B5FC7;opacity:.7}
+.g-m{
+  position:absolute;top:50%;transform:translate(-50%,-50%);
+  width:7px;height:7px;background:var(--am);
+  border:1.5px solid var(--wh);box-shadow:0 0 0 .8px var(--am);
+  border-radius:50%;
+}
+.g-m.final{background:var(--nv);box-shadow:0 0 0 .8px var(--nv)}
+.g-ld{
+  font-size:6px;color:var(--tx2);margin-left:5px;
+  white-space:nowrap;flex-shrink:0;width:55px;
+}
+.legend{display:flex;gap:10px;margin-top:4px;margin-left:100px}
+.legend span{display:flex;align-items:center;gap:2px;font-size:6px;color:var(--tx2)}
+.legend i{width:8px;height:3px;border-radius:1px;display:inline-block}
+ 
+/* ═══ FOOTER ═══ */
+.ftr{
+  position:absolute;bottom:0;left:0;right:0;height:28px;
+  background:var(--nv);color:rgba(255,255,255,.82);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 26px;font-size:7px;letter-spacing:.2px;
+}
+.ftr strong{font-weight:600;color:rgba(255,255,255,.95)}
+ 
+/* ═══ EXPORT BAR ═══ */
+.exp{margin-top:14px;display:flex;gap:8px;align-items:center}
+.exp button{
+  background:var(--nv);color:white;border:none;
+  padding:7px 16px;font-family:'Libre Franklin',sans-serif;
+  font-size:11px;font-weight:500;border-radius:3px;cursor:pointer;
+}
+.exp button:hover{opacity:.85}
+.exp .hint{font-size:10px;color:rgba(255,255,255,.55)}
+ 
+/* ═══ PRINT ═══ */
+@media print{
+  body{background:none!important;padding:0!important}
+  .page{box-shadow:none!important}
+  .exp{display:none!important}
+}
+@page{size:A4 landscape;margin:0}
+</style>
+</head>
+<body>
+ 
+<div class="page">
+<div class="accent"></div>
+ 
+<!-- ══════════════════ HEADER ══════════════════ -->
+<div class="hdr">
+  <div class="hdr-l">
+    <img src="https://lightofhopebd.com/wp-content/uploads/2021/01/light-of-hope-transparent-new-800.png" alt="LoH"
+         onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex'">
+    <span class="logo-fb" style="display:none">LoH</span>
+    <div>
+      <div class="nm">LIGHT OF HOPE LTD.</div>
+      <div class="mt">Dhanmondi, Dhaka &middot; lightofhopebd.com &middot; Est. 2015</div>
+    </div>
+  </div>
+  <div class="hdr-c">
+    <span class="badge">W450 Business Strategy</span>
+    <div class="sub">IBA, University of Dhaka &middot; April 2026</div>
+  </div>
+  <div class="hdr-r">
+    <div>
+      <div class="gp">Group 07</div>
+      <div class="fc">Makshudul A.M. Mondal &middot; Adjunct Faculty</div>
+    </div>
+    <img class="iba-logo" src="https://iba-du.edu/images/logo.png" alt="IBA"
+         onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex'">
+    <span class="iba-fb" style="display:none">IBA</span>
+  </div>
+</div>
+ 
+<!-- ══════════════════ CONTENT ══════════════════ -->
+<div class="content">
+ 
+<!-- ── ROW 1 ── -->
+<div class="row">
+ 
+  <!-- A: ORGANIZATION PROFILE -->
+  <div class="cell c-org">
+    <div class="lbl">Organization Profile</div>
+    <div class="stats">
+      <div class="st"><b>Sector</b>Education &amp; Social Enterprise</div>
+      <div class="st"><b>Founded</b>2015 &middot; Dhaka, Bangladesh</div>
+      <div class="st"><b>CEO &amp; Founder</b>Waliullah Bhuiyan</div>
+      <div class="st"><b>Team</b>60+ members</div>
+    </div>
+    <div class="lbl" style="margin-top:6px">Impact Metrics</div>
+    <div class="stats">
+      <div class="st"><span class="n">2.5M+</span>children reached</div>
+      <div class="st"><span class="n">30K+</span>teachers trained</div>
+      <div class="st"><span class="n">100K+</span>parents served</div>
+      <div class="st"><span class="n">620+</span>school libraries</div>
+    </div>
+    <div class="lbl" style="margin-top:6px">Brand Portfolio (6 Ventures)</div>
+    <div class="chips">
+      <span class="chip"><span class="dot"></span>Goofi</span>
+      <span class="chip"><span class="dot"></span>Kids Time</span>
+      <span class="chip"><span class="dot"></span>Teachers Time</span>
+      <span class="chip"><span class="dot"></span>ToguMogu</span>
+      <span class="chip"><span class="dot"></span>Porua</span>
+      <span class="chip"><span class="dot" style="background:var(--nv)"></span>LoH Ventures</span>
+    </div>
+    <p class="sm" style="margin-top:5px">Partners: UNICEF &middot; Save the Children &middot; a2i &middot; Turtle Venture</p>
+    <p class="sm">Award: National SME Foundation Best Entrepreneur 2023</p>
+  </div>
+ 
+  <!-- B: STRATEGIC RATIONALE -->
+  <div class="cell c-rat">
+    <div class="lbl">Strategic Rationale</div>
+    <p>Light of Hope has evolved from a single education initiative into a six-venture conglomerate&mdash;Goofi (children's media, reaching 10% of Bangladeshi children), Kids Time (after-school programs, 5,000+ graduates), Teachers Time (educator training, 30,000+ trained), ToguMogu (parenting platform), Porua (620+ school libraries), and a Ventures accelerator arm.</p>
+    <p>This portfolio complexity creates a genuine multi-brand strategy case for Bangladesh's education sector. The expected problem centers on <strong>portfolio integration and growth architecture</strong>: how a 60-person team allocates finite resources across six ventures with fundamentally different scaling models while maintaining mission coherence.</p>
+    <p>Investor-level access to the CEO enables primary data validation&mdash;internal resource allocation, brand-level performance, leadership bandwidth&mdash;beyond desk research.</p>
+  </div>
+ 
+  <!-- C: ACCESS ARCHITECTURE -->
+  <div class="cell c-acc">
+    <div class="lbl">Access Architecture</div>
+    <h3>Primary Contact</h3>
+    <p style="margin-bottom:5px"><strong style="color:var(--nv)">Waliullah Bhuiyan</strong> &middot; Founder &amp; CEO, Light of Hope<br>Co-founder, Light of Hope Ventures</p>
+ 
+    <h3>Access Medium</h3>
+    <p style="margin-bottom:5px">Baki Billah Siddiki (Roll 67) holds a <strong>multi-year investment position</strong> in Light of Hope&mdash;providing direct, informal access to the CEO and senior leadership beyond formal scheduling.</p>
+ 
+    <h3>Discussion Plan</h3>
+    <p><strong>Round 1</strong> (Week 3&ndash;4, late April): In-person meeting at LoH Dhanmondi office. Validate problem hypothesis, map organizational structure, request internal performance data.</p>
+    <p><strong>Round 2</strong> (Week 7&ndash;8, late May): Follow-up with CEO and brand-level managers to stress-test strategic recommendations against operational reality.</p>
+    <p class="sm" style="margin-top:5px">CEO has confirmed semester-long cooperation. Expected access level: <span class="hi">HIGH</span></p>
+  </div>
+ 
+</div>
+ 
+<!-- ── ROW 2 ── -->
+<div class="row">
+ 
+  <!-- D: PROBLEM HYPOTHESIS -->
+  <div class="cell c-prb">
+    <div class="lbl">Problem Hypothesis</div>
+    <h3 style="font-size:9.5px;line-height:1.3;margin-bottom:4px">Multi-Brand Portfolio Integration &amp; Scalable Growth Architecture</h3>
+    <p>LoH targets 10&times; growth (200K&rarr;2M+ families) from a 60-person team managing six ventures. Each brand scales differently:</p>
+    <div style="margin:5px 0 5px 0">
+      <p style="font-size:7.5px;line-height:1.6">
+        <strong>Goofi</strong> &mdash; content distribution &amp; licensing<br>
+        <strong>Kids Time</strong> &mdash; physical center expansion<br>
+        <strong>Teachers Time</strong> &mdash; B2B institutional partnerships<br>
+        <strong>ToguMogu</strong> &mdash; digital platform growth<br>
+        <strong>Porua</strong> &mdash; library network scaling<br>
+        <strong>Ventures</strong> &mdash; competes for leadership bandwidth
+      </p>
+    </div>
+    <p><strong>Core question:</strong> How should LoH sequence growth investments and organizational design to scale without fragmenting its mission-driven ecosystem?</p>
+ 
+    <div class="callout">
+      <p>Investor access enables validation of internal P&amp;L by brand, resource allocation data, and leadership time distribution&mdash;unavailable via desk research.</p>
+    </div>
+  </div>
+ 
+  <!-- E: TIMELINE + RISK -->
+  <div class="cell c-tl">
+    <div style="display:flex;gap:14px;height:100%">
+ 
+      <!-- GANTT -->
+      <div style="flex:1">
+        <div class="lbl">Engagement Timeline</div>
+        <div class="gantt">
+          <div class="g-hd">
+            <span>APRIL</span><span>MAY</span><span>JUNE</span><span>JULY</span>
+          </div>
+ 
+          <div class="g-r">
+            <div class="g-l">Desk Research</div>
+            <div class="g-t"><div class="g-b" style="left:0%;width:20%"></div></div>
+            <div class="g-ld">Baki</div>
+          </div>
+ 
+          <div class="g-r">
+            <div class="g-l">Round 1 (In-person)</div>
+            <div class="g-t"><div class="g-b meet" style="left:16%;width:12%"></div></div>
+            <div class="g-ld">Full team</div>
+          </div>
+ 
+          <div class="g-r">
+            <div class="g-l">Framework Analysis</div>
+            <div class="g-t"><div class="g-b" style="left:25%;width:28%"></div></div>
+            <div class="g-ld">Abrar, Maesha</div>
+          </div>
+ 
+          <div class="g-r">
+            <div class="g-l">Round 2 (Validation)</div>
+            <div class="g-t"><div class="g-b meet" style="left:50%;width:10%"></div></div>
+            <div class="g-ld">Full team</div>
+          </div>
+ 
+          <div class="g-r">
+            <div class="g-l">Case &amp; Report</div>
+            <div class="g-t"><div class="g-b write" style="left:55%;width:24%"></div></div>
+            <div class="g-ld">Safia, Shahil</div>
+          </div>
+ 
+          <div class="g-r">
+            <div class="g-l">Final Deliverables</div>
+            <div class="g-t">
+              <div class="g-m" style="left:80%"></div>
+              <div class="g-m final" style="left:94%"></div>
+            </div>
+            <div class="g-ld">Jul 11 &middot; Jul 25</div>
+          </div>
+        </div>
+ 
+        <div class="legend">
+          <span><i style="background:var(--am);opacity:.75"></i> Research</span>
+          <span><i style="background:var(--nv);opacity:.85"></i> Client meeting</span>
+          <span><i style="background:#5B5FC7;opacity:.7"></i> Deliverables</span>
+          <span style="gap:3px"><span style="width:5px;height:5px;border-radius:50%;background:var(--am);display:inline-block"></span> Milestone</span>
+        </div>
+ 
+        <!-- Key milestones callout -->
+        <div style="margin-top:8px;display:flex;gap:8px">
+          <div style="flex:1;padding:4px 6px;background:var(--bg);border-radius:2px">
+            <p class="sm" style="font-weight:600;color:var(--nv)">Jul 11, 11 PM</p>
+            <p class="sm">Final submission (PPT + Case + Report)</p>
+          </div>
+          <div style="flex:1;padding:4px 6px;background:var(--bg);border-radius:2px">
+            <p class="sm" style="font-weight:600;color:var(--nv)">Jul 25</p>
+            <p class="sm">Presentation (8 min + 2 min Q&amp;A)</p>
+          </div>
+        </div>
+      </div>
+ 
+      <!-- RISK -->
+      <div style="width:170px;padding-left:12px;border-left:1px solid var(--bd)">
+        <div class="lbl">Risk Mitigation</div>
+        <h3 style="color:var(--am)">Primary Risk</h3>
+        <p>CEO scheduling constraints&mdash;managing six ventures simultaneously limits availability windows.</p>
+ 
+        <h3 style="margin-top:7px">Mitigation Strategy</h3>
+        <p style="font-size:8px;line-height:1.5">
+          <strong>1.</strong> Investor relationship enables flexible, informal scheduling<br>
+          <strong>2.</strong> Brand-level managers (Goofi, Kids Time leads) as secondary contacts<br>
+          <strong>3.</strong> Alternate organization pre-identified as contingency
+        </p>
+ 
+        <div style="margin-top:8px;padding:5px 6px;background:var(--bg);border-radius:2px">
+          <p class="sm" style="font-weight:600;color:var(--nv)">Backup Contact</p>
+          <p class="sm">LoH Ventures program managers (accessible through Cohort network)</p>
+        </div>
+      </div>
+ 
+    </div>
+  </div>
+ 
+</div>
+</div>
+ 
+<!-- ══════════════════ FOOTER ══════════════════ -->
+<div class="ftr">
+  <span><strong>Makshudul A.M. Mondal</strong> &middot; Adjunct Faculty &middot; IBA, University of Dhaka</span>
+  <span>
+    <strong>Siddiki</strong>,67 &middot;
+    <strong>Yanat</strong>,69 &middot;
+    <strong>Roktim</strong>,71 &middot;
+    <strong>Silve</strong>,73 &middot;
+    <strong>Munia</strong>,77
+  </span>
+  <span style="opacity:.5">Confidential &middot; For Academic Use</span>
+</div>
+</div>
+ 
+<!-- ══════════════════ EXPORT BAR ══════════════════ -->
+<div class="exp">
+  <button onclick="window.print()">Export as PDF</button>
+  <span class="hint">Chrome &rarr; Ctrl+P &rarr; Save as PDF &rarr; A4 Landscape &rarr; Margins: None</span>
+</div>
+ 
+<script>
+// Verify images loaded correctly
+document.querySelectorAll('img').forEach(img => {
+  img.addEventListener('error', function() {
+    this.style.display = 'none';
+    const fb = this.nextElementSibling;
+    if (fb && fb.style) fb.style.display = 'inline-flex';
+  });
+});
+</script>
+</body>
+</html>
